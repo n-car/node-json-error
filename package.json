@@ -2,17 +2,26 @@
   "name": "node-json-error",
   "version": "0.1.0",
   "description": "Serialize/deserialize NestedError/Error objects to safe JSON payloads with optional sanitization.",
+  "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "require": "./index.js",
-      "import": "./index.js",
-      "types": "./index.d.ts"
+      "import": "./index.js"
     }
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p test/types/tsconfig.json",
+    "package-test": "npm test && npm run typecheck && publint --strict && attw --pack --profile node16 --format table --no-emoji --no-color"
   },
   "keywords": [
     "json",
@@ -25,7 +34,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/n-car/node-json-error.git"
+    "url": "git+https://github.com/n-car/node-json-error.git"
   },
   "bugs": {
     "url": "https://github.com/n-car/node-json-error/issues"
@@ -35,6 +44,13 @@
     "nested-error-stacks": "^2.1.1"
   },
   "devDependencies": {
-    "nested-error-stacks": "^2.1.1"
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "^18.19.130",
+    "nested-error-stacks": "^2.1.1",
+    "publint": "^0.3.22",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
